@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f5f2f7;
+  --bg-card: #ffffff;
+  --bg-card-alt: #f0ebf4;
+  --text-primary: #1a0624;
+  --text-muted: #5a4466;
+  --border-subtle: rgba(55, 0, 60, 0.14);
+  --pl-purple: #37003c;
+  --pl-purple-deep: #240028;
+  --pl-mint: #00b862;
+  --pl-cyan: #00a8b5;
+  --pl-pink: #ff2882;
+}
+
+.dark {
+  --bg-page: #0b0512;
+  --bg-card: #160b24;
+  --bg-card-alt: #1f1032;
+  --text-primary: #f8f5fc;
+  --text-muted: #b6a3c7;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --pl-purple: #37003c;
+  --pl-purple-deep: #1a001e;
+  --pl-mint: #00ff85;
+  --pl-cyan: #04f5ff;
+  --pl-pink: #ff2882;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Subtle tactical football pitch & Premier League broadcast geometry background */
+.pl-pitch-bg {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(55, 0, 60, 0.18), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(4, 245, 255, 0.09), transparent 34%),
+    radial-gradient(circle at 50% 95%, rgba(0, 255, 133, 0.08), transparent 40%),
+    linear-gradient(to right, rgba(128, 90, 160, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 90, 160, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.dark .pl-pitch-bg {
+  background-image:
+    radial-gradient(circle at 10% 8%, rgba(122, 16, 132, 0.32), transparent 38%),
+    radial-gradient(circle at 90% 14%, rgba(4, 245, 255, 0.11), transparent 32%),
+    radial-gradient(circle at 50% 92%, rgba(0, 255, 133, 0.08), transparent 42%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 52px 52px, 52px 52px;
+}
+
+.card-surface {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-surface-alt {
+  background-color: var(--bg-card-alt);
+  border: 1px solid var(--border-subtle);
+}
