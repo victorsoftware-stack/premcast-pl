@@ -227,6 +227,7 @@ export function MatchCard({ match, locale, onSaved }: MatchCardProps) {
               </div>
             </div>
             <ClubBadge
+              slug={match.homeClub.slug}
               shortName={match.homeClub.shortName}
               primaryColor={match.homeClub.primaryColor}
               secondaryColor={match.homeClub.secondaryColor}
@@ -299,6 +300,7 @@ export function MatchCard({ match, locale, onSaved }: MatchCardProps) {
           {/* Away Club */}
           <div className="flex items-center justify-between md:justify-start gap-3 flex-row-reverse md:flex-row">
             <ClubBadge
+              slug={match.awayClub.slug}
               shortName={match.awayClub.shortName}
               primaryColor={match.awayClub.primaryColor}
               secondaryColor={match.awayClub.secondaryColor}

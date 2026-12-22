@@ -1,24 +1,77 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 
 interface ClubBadgeProps {
+  slug?: string;
   shortName: string;
   primaryColor: string;
   secondaryColor: string;
   size?: "sm" | "md" | "lg";
 }
 
+const SVG_CREST_SLUGS = new Set(["arsenal"]);
+
+// Map short names to slugs as a fallback when slug prop isn't supplied
+const SHORT_NAME_TO_SLUG: Record<string, string> = {
+  ARS: "arsenal",
+  AVL: "aston-villa",
+  BOU: "bournemouth",
+  BRE: "brentford",
+  BHA: "brighton",
+  CHE: "chelsea",
+  CRY: "crystal-palace",
+  EVE: "everton",
+  FUL: "fulham",
+  IPS: "ipswich-town",
+  LEI: "leicester-city",
+  LIV: "liverpool",
+  MCI: "manchester-city",
+  MUN: "manchester-united",
+  NEW: "newcastle-united",
+  NFO: "nottingham-forest",
+  SOU: "southampton",
+  TOT: "tottenham",
+  WHU: "west-ham",
+  WOL: "wolves",
+};
+
 export function ClubBadge({
+  slug,
   shortName,
   primaryColor,
   secondaryColor,
   size = "md",
 }: ClubBadgeProps) {
-  const px = size === "sm" ? 28 : size === "lg" ? 48 : 38;
-  const fontSize = shortName.length > 3 ? 11 : 13;
+  const [imgError, setImgError] = useState(false);
 
-  // Choose legible text contrast for light secondary colors
+  const px = size === "sm" ? 28 : size === "lg" ? 48 : 38;
+  const resolvedSlug = slug || SHORT_NAME_TO_SLUG[shortName.toUpperCase()];
+  const ext = resolvedSlug && SVG_CREST_SLUGS.has(resolvedSlug) ? "svg" : "png";
+  const src = resolvedSlug ? `/crests/${resolvedSlug}.${ext}` : null;
+
+  if (src && !imgError) {
+    return (
+      <div
+        style={{ width: px + 4, height: px + 4 }}
+        className="shrink-0 rounded-full bg-white/95 dark:bg-white/90 p-1 flex items-center justify-center shadow-sm ring-1 ring-black/10"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={shortName}
+          width={px}
+          height={px}
+          loading="lazy"
+          className="w-full h-full object-contain select-none"
+          onError={() => setImgError(true)}
+        />
+      </div>
+    );
+  }
+
+  // Fallback monogram shield
+  const fontSize = shortName.length > 3 ? 11 : 13;
   const lightPrimary = ["#FDB913", "#FBE122", "#FDBE11", "#6CABDD", "#FFFFFF"].includes(
     primaryColor.toUpperCase()
   );
@@ -38,12 +91,6 @@ export function ClubBadge({
         fill={primaryColor}
         stroke={secondaryColor}
         strokeWidth="2.8"
-      />
-      <path
-        d="M24 7 L38 12.5 V23.5 C38 32 31.8 38.5 24 41.2 C16.2 38.5 10 32 10 23.5 V12.5 Z"
-        fill="none"
-        stroke="rgba(255,255,255,0.28)"
-        strokeWidth="1"
       />
       <text
         x="24"

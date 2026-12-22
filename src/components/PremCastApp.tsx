@@ -496,6 +496,7 @@ export function PremCastApp({ initialData }: { initialData: WorkspacePayload }) 
                           <td className="py-2.5 px-3">
                             <div className="flex items-center gap-2.5">
                               <ClubBadge
+                                slug={row.slug}
                                 shortName={row.shortName}
                                 primaryColor={row.primaryColor}
                                 secondaryColor={row.secondaryColor}
